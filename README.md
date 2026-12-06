@@ -2,17 +2,18 @@
 
 
 # 주형
+```python
 from cs1graphics import *
-
 
 #==================================================
 #장면 1. 야외 배경
 #==================================================
 
 #장면 1: 동방박사들이 이동하는 야외의 밤 배경을 만드는 함수
+
 def create_outdoor_background():
     background = Layer()
-
+    
     #어두운 남색 밤하늘 만들기
     sky = Rectangle(1000, 300, Point(500, 150))
     sky.setFillColor("MidnightBlue")
@@ -610,6 +611,7 @@ def main3():
 main1()
 main2()
 main3()
+```
 
 
 
