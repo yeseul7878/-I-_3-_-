@@ -10,10 +10,9 @@ from cs1graphics import *
 #==================================================
 
 #장면 1: 동방박사들이 이동하는 야외의 밤 배경을 만드는 함수
-
 def create_outdoor_background():
     background = Layer()
-    
+
     #어두운 남색 밤하늘 만들기
     sky = Rectangle(1000, 300, Point(500, 150))
     sky.setFillColor("MidnightBlue")
@@ -49,20 +48,6 @@ def create_outdoor_background():
     shadow.setDepth(69)
     background.add(shadow)
 
-    #별빛의 가장 바깥쪽 원 만들기
-    glow1 = Circle(48, Point(850, 55))
-    glow1.setFillColor((39, 37, 112))
-    glow1.setBorderColor((39, 37, 112))
-    glow1.setDepth(64)
-    background.add(glow1)
-
-    #별빛의 두 번째 원 만들기
-    glow2 = Circle(38, Point(850, 55))
-    glow2.setFillColor((66, 59, 112))
-    glow2.setBorderColor((66, 59, 112))
-    glow2.setDepth(63)
-    background.add(glow2)
-
     #별빛의 세 번째 원 만들기
     glow3 = Circle(28, Point(850, 55))
     glow3.setFillColor((113, 96, 84))
@@ -70,12 +55,6 @@ def create_outdoor_background():
     glow3.setDepth(62)
     background.add(glow3)
 
-    #별빛의 가장 밝은 안쪽 원 만들기
-    glow4 = Circle(18, Point(850, 55))
-    glow4.setFillColor((185, 155, 80))
-    glow4.setBorderColor((185, 155, 80))
-    glow4.setDepth(61)
-    background.add(glow4)
 
     #밝게 빛나는 베들레헴의 별 만들기
     bright_star = Polygon(Point(850, 25),
@@ -176,47 +155,12 @@ def create_house_exterior():
         star.setDepth(80)
         background.add(star)
 
-    #달 만들기
-    moon = Circle(25, Point(150, 40))
-    moon.setFillColor("LightYellow")
-    moon.setBorderColor("LightYellow")
-    moon.setDepth(70)
-    background.add(moon)
-
-    #달의 일부를 가려 초승달 모양 만들기
-    shadow = Circle(23, Point(161, 30))
-    shadow.setFillColor("MidnightBlue")
-    shadow.setBorderColor("MidnightBlue")
-    shadow.setDepth(69)
-    background.add(shadow)
-
-    #별빛의 가장 바깥쪽 원 만들기
-    glow1 = Circle(32, Point(500, 33))
-    glow1.setFillColor((39, 37, 112))
-    glow1.setBorderColor((39, 37, 112))
-    glow1.setDepth(64)
-    background.add(glow1)
-
-    #별빛의 두 번째 원 만들기
-    glow2 = Circle(27, Point(500, 33))
-    glow2.setFillColor((66, 59, 112))
-    glow2.setBorderColor((66, 59, 112))
-    glow2.setDepth(63)
-    background.add(glow2)
-
     #별빛의 세 번째 원 만들기
     glow3 = Circle(20, Point(500, 33))
     glow3.setFillColor((113, 96, 84))
     glow3.setBorderColor((113, 96, 84))
     glow3.setDepth(62)
     background.add(glow3)
-
-    #별빛의 가장 밝은 안쪽 원 만들기
-    glow4 = Circle(13, Point(500, 33))
-    glow4.setFillColor((185, 155, 80))
-    glow4.setBorderColor((185, 155, 80))
-    glow4.setDepth(61)
-    background.add(glow4)
 
     #집 위에서 빛나는 베들레헴의 별 만들기
     bright_star = Polygon(Point(500, 8),
@@ -300,31 +244,18 @@ def create_house_exterior():
                    Point(500, 65),
                    Point(685, 135))
     roof.setFillColor((101, 67, 52))
-    roof.setBorderColor((64, 44, 36))
-    roof.setBorderWidth(2)
     roof.setDepth(19)
     house.add(roof)
 
     #나무 문 만들기
     door = Rectangle(70, 85, Point(500, 207.5))
     door.setFillColor((101, 67, 52))
-    door.setBorderColor((64, 44, 36))
-    door.setBorderWidth(2)
     door.setDepth(18)
     house.add(door)
-
-    #나무 문의 세로 무늬 만들기
-    for x in [482, 500, 518]:
-        line = Path(Point(x, 166), Point(x, 249))
-        line.setBorderColor((76, 51, 39))
-        line.setBorderWidth(2)
-        line.setDepth(17)
-        house.add(line)
 
     #문 손잡이 만들기
     handle = Circle(4, Point(522, 210))
     handle.setFillColor("Gold")
-    handle.setBorderColor("Goldenrod")
     handle.setDepth(16)
     house.add(handle)
 
@@ -332,23 +263,17 @@ def create_house_exterior():
     for x in [390, 610]:
         window = Rectangle(50, 45, Point(x, 187.5))
         window.setFillColor((255, 218, 133))
-        window.setBorderColor((101, 67, 52))
-        window.setBorderWidth(5)
         window.setDepth(18)
         house.add(window)
 
         #세로 창틀 만들기
         vertical = Path(Point(x, 165), Point(x, 210))
-        vertical.setBorderColor((101, 67, 52))
-        vertical.setBorderWidth(3)
         vertical.setDepth(17)
         house.add(vertical)
 
         #가로 창틀 만들기
         horizontal = Path(Point(x-25, 187.5),
                           Point(x+25, 187.5))
-        horizontal.setBorderColor((101, 67, 52))
-        horizontal.setBorderWidth(3)
         horizontal.setDepth(17)
         house.add(horizontal)
 
@@ -366,6 +291,7 @@ def create_house_exterior():
 def main2():
     canvas = Canvas(1000, 300)
     canvas.setTitle("The Journey of the Three Wise Men")
+
     background = create_house_exterior()
     canvas.add(background)
 
@@ -377,7 +303,7 @@ def main2():
 #아기 예수가 누울 구유와 짚, 침구를 만드는 함수
 def create_manger():
     manger = Layer()
-    
+
     #구유의 나무 다리 만들기
     leg1 = Path(Point(685, 230), Point(670, 260))
     leg1.setBorderColor((96, 64, 37))
@@ -452,20 +378,6 @@ def create_house_interior():
         line.setBorderWidth(1)
         line.setDepth(95)
         background.add(line)
-
-    #벽돌 무늬의 세로선 만들기
-    for y in range(40, 220, 40):
-        if y % 80 == 40:
-            positions = [200, 450, 700]
-        else:
-            positions = [320, 570, 820]
-
-        for x in positions:
-            line = Path(Point(x, y), Point(x, y+40))
-            line.setBorderColor((164, 138, 100))
-            line.setBorderWidth(1)
-            line.setDepth(95)
-            background.add(line)
 
     #벽에 퍼지는 따뜻한 조명 효과 만들기
     glow1 = Ellipse(230, 188, Point(810, 105))
@@ -553,19 +465,8 @@ def create_house_interior():
     light.setDepth(59)
     background.add(light)
 
-    #등불의 불꽃 만들기
-    flame = Ellipse(10, 22, Point(810, 119))
-    flame.setFillColor("LightYellow")
-    flame.setBorderColor("LightYellow")
-    flame.setDepth(58)
-    background.add(flame)
-
     #등불의 손잡이 만들기
-    handle = Path(Point(805, 94),
-                  Point(805, 85),
-                  Point(810, 81),
-                  Point(815, 85),
-                  Point(815, 94))
+    handle = Rectangle(3, 10, Point(810, 90))
     handle.setBorderColor((108, 75, 42))
     handle.setBorderWidth(4)
     handle.setDepth(59)
@@ -577,14 +478,6 @@ def create_house_interior():
     mat.setBorderColor((173, 146, 102))
     mat.setDepth(50)
     background.add(mat)
-
-    #깔개의 장식 무늬 만들기
-    for y in [260, 280]:
-        line = Path(Point(640, y), Point(850, y))
-        line.setBorderColor((210, 182, 135))
-        line.setBorderWidth(2)
-        line.setDepth(49)
-        background.add(line)
 
     #구유를 만들어 실내 배경에 추가하기
     manger = create_manger()
@@ -610,7 +503,7 @@ def main3():
 #한 장면만 확인하려면 나머지 두 호출문 앞에 #을 붙이면 됨
 main1()
 main2()
-main3()
+main3() 
 ```
 
 
